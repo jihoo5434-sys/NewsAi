@@ -1,0 +1,32 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>뉴스 요약 AI</title>
+</head>
+<body>
+<h1>뉴스 요약 AI</h1>
+
+<form th:action="@{/news/search}" method="get">
+    <input name="q" th:value="${q}">
+    <button type="submit">검색</button>
+</form>
+
+<div th:if="${items}">
+    <div th:each="it : ${items}">
+        <!-- 에러 항목 -->
+        <div th:if="${it['error'] != null}">
+            <p style="color:red" th:text="${it['error']}">에러</p>
+        </div>
+
+        <!-- 정상 기사 항목 -->
+        <div th:if="${it['error']} == null">
+            <h3 th:text="${it['title']}">제목</h3>
+            <p th:if="${it['summary']}" th:utext="${it['summary']}">요약</p>
+            <a th:href="${it['url']}" target="_blank">원문</a>
+            <hr/>
+        </div>
+    </div>
+</div>
+</body>
+</html>
